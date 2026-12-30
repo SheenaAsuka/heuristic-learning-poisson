@@ -1,0 +1,7 @@
+* text=auto eol=lf
+src/* -text
+*.gz binary
+*.npz binary
+*.gif binary
+*.bin binary
+*.csv -text

@@ -1,0 +1,89 @@
+{
+  "explicit49": {
+    "calls": 8,
+    "cases": 8,
+    "shape": [
+      36,
+      36
+    ],
+    "max_charge_delta": 2.7755575615628914e-17,
+    "max_abs": {
+      "reflection": 2.42861286636753e-16,
+      "transpose": 3.122502256758253e-16,
+      "scale": 0.0,
+      "Ex": 0.0,
+      "Ey": 0.0
+    },
+    "bytes": 5886
+  },
+  "compact49": {
+    "calls": 8,
+    "cases": 8,
+    "shape": [
+      36,
+      36
+    ],
+    "max_charge_delta": 5.551115123125783e-17,
+    "max_abs": {
+      "reflection": 2.0816681711721685e-16,
+      "transpose": 3.0531133177191805e-16,
+      "scale": 0.0,
+      "Ex": 0.0,
+      "Ey": 0.0
+    },
+    "bytes": 2553
+  },
+  "mini16": {
+    "calls": 8,
+    "cases": 8,
+    "shape": [
+      36,
+      36
+    ],
+    "max_charge_delta": 2.7755575615628914e-17,
+    "max_abs": {
+      "reflection": 2.7755575615628914e-16,
+      "transpose": 3.885780586188048e-16,
+      "scale": 0.0,
+      "Ex": 0.0,
+      "Ey": 0.0
+    },
+    "bytes": 1225
+  },
+  "joint49": {
+    "calls": 8,
+    "cases": 8,
+    "shape": [
+      36,
+      36
+    ],
+    "max_charge_delta": 2.7755575615628914e-17,
+    "max_abs": {
+      "reflection": 3.2959746043559335e-16,
+      "transpose": 3.469446951953614e-16,
+      "scale": 0.0,
+      "Ex": 0.0,
+      "Ey": 0.0
+    },
+    "bytes": 3210
+  },
+  "flux_policy": {
+    "calls": 8,
+    "cases": 8,
+    "shape": [
+      36,
+      36
+    ],
+    "max_charge_delta": 1.3877787807814457e-17,
+    "max_abs": {
+      "reflection": 2.42861286636753e-16,
+      "transpose": 3.642919299551295e-16,
+      "scale": 0.0,
+      "Ex": 0.0,
+      "Ey": 0.0
+    },
+    "bytes": 5404
+  },
+  "max_design_delta": 3.122502256758253e-16,
+  "note": "Run-time blocks on common NumPy/SciPy solve, decomposition and inverse APIs during import and inference. Offline regression and independent verification outside that block."
+}
