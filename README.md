@@ -1,10 +1,10 @@
 # Heuristic Learning for the 2D Poisson Equation
 
-[中文说明](README.zh-CN.md) · [Full video · 1 min 56 s](https://github.com/SheenaAsuka/heuristic-learning-poisson/releases/tag/v1.0.0) · [Stage 1](src/p403.py) · [Stage 2](src/explicit49.py) · [Measurements](results/results.csv)
+[中文说明](README.zh-CN.md) · [Watch online · 01:56](https://sheenaasuka.github.io/heuristic-learning-poisson/) · [Download video](https://github.com/SheenaAsuka/heuristic-learning-poisson/releases/tag/v1.0.0) · [Stage 1](src/p403.py) · [Stage 2](src/explicit49.py) · [Measurements](results/results.csv)
 
 **What should a small program learn when the governing equation is already known?** This study uses Heuristic Learning to build two programs that predict electrostatic potential and electric field from a dielectric map and a point source. Both operate on the same fixed grid and perform zero iterative refinement steps.
 
-[![Animated excerpts showing the boundary model, the fixed Green operator and a paired field comparison](media/overview.gif)](https://github.com/SheenaAsuka/heuristic-learning-poisson/releases/tag/v1.0.0)
+[![Animated excerpts showing the boundary model, the fixed Green operator and a paired field comparison](media/overview.gif)](https://sheenaasuka.github.io/heuristic-learning-poisson/)
 
 On **10,000 held-out cases**, the 403-byte program achieved **0.00139%** mean relative field error. Removing per-input matrix factorization changed what the program had to learn. With 49 fitted coefficients, the second program reduced median latency by **20.4%** and incurred **1.737%** mean field error.
 
@@ -142,4 +142,4 @@ For research use, cite the [versioned software release](https://github.com/Sheen
 
 ## Acknowledgments
 
-We thank Jiayi Weng for describing Heuristic Learning and demonstrating how compact programs can encode learned behavior. We especially thank **Tao Shan and his co-authors** for their work on fast Poisson solvers. Their study of potential prediction under varying dielectric distributions and excitations motivated the electrostatic problem examined here.
+We thank **Tao Shan and co-authors** for their work on fast Poisson solvers, which informed the design of our test cases.

@@ -1,10 +1,10 @@
 # 用 Heuristic Learning 求解二维 Poisson 方程
 
-[English](README.md) · [完整视频，1 分 56 秒](https://github.com/SheenaAsuka/heuristic-learning-poisson/releases/tag/v1.0.0) · [Stage 1](src/p403.py) · [Stage 2](src/explicit49.py) · [实验数据](results/results.csv)
+[English](README.md) · [在线播放 · 01:56](https://sheenaasuka.github.io/heuristic-learning-poisson/) · [下载视频](https://github.com/SheenaAsuka/heuristic-learning-poisson/releases/tag/v1.0.0) · [Stage 1](src/p403.py) · [Stage 2](src/explicit49.py) · [实验数据](results/results.csv)
 
 **物理方程已经确定，程序还需要学习什么？** 本项目用 Heuristic Learning（启发式学习）探索两种静电场正向求解方法。给定介质分布和一个点源，两版程序都直接输出电势及电场，推理时均无迭代。
 
-[![两阶段视频节选，展示边界压缩、固定格林算子和电场对照](media/overview.gif)](https://github.com/SheenaAsuka/heuristic-learning-poisson/releases/tag/v1.0.0)
+[![两阶段视频节选，展示边界压缩、固定格林算子和电场对照](media/overview.gif)](https://sheenaasuka.github.io/heuristic-learning-poisson/)
 
 在同一批 **10,000 个独立测试样本**上，第一版用 403 字节 Python 代码将平均电场相对误差控制在 **0.00139%**。第二版禁止逐样本矩阵分解，改用 49 个拟合系数预测等效源并修正电势，单例耗时中位数减少 **20.4%**，平均电场误差为 **1.737%**。
 
@@ -142,4 +142,4 @@ python -B src/blend_fit.py runs/blend.json
 
 ## 致谢
 
-感谢 Jiayi Weng 对 Heuristic Learning 的阐述及其以精简程序表达学习结果的示范。特别感谢 **Tao Shan 及其合作者**在 Poisson 方程快速求解方面的研究。他们对不同介质分布和激励条件下电势预测问题的研究，启发了本项目的静电场算例设计。
+感谢 **Tao Shan 等人**关于 Poisson 方程快速求解的研究为本项目提供了算例设计参考。
