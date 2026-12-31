@@ -25,7 +25,10 @@
 $M$ 为二值金属掩膜。从馈点出发，候选路径至多由四段横竖交替的线段组成。长度按像素计，金属外每单位长度额外罚 256。前缀和与累计最小值同时考虑先横后竖和先竖后横。按[路径代码](docs/patch/model/h9_source.py#L12-L36)，将最低代价超出曼哈顿距离的部分取商和余数。
 
 $$
-(G,D)=\operatorname{divmod}(C_{\min}-|x|-|y|,256),\qquad
+A=C_{\min}-|x|-|y|,\quad G=\lfloor A/256\rfloor,\quad D=A-256G,
+$$
+
+$$
 w_b=M\exp(-\beta_b G-\eta_b D).
 $$
 
@@ -55,7 +58,7 @@ Q_b=\left(1+25\,\lambda_b\sum_n\ell_{bn}\frac{h_{bn}^2}{E_{bn}}\right)^{-1}
 $$
 
 $$
-\boxed{J^{(b)}_{ij}=Q_b\sum_{n=1}^{50}\ell_{bn}\frac{h_{bn}}{E_{bn}}j_{bn,ij}},\qquad b\in\{0,1\}.
+\boxed{J^{(b)}_{ij}=Q_b\sum_{n=1}^{50}\ell_{bn}\frac{h_{bn}}{E_{bn}}j_{bn,ij}},\qquad b=0,1.
 $$
 
 $E$ 包含投影后的能量、单像素槽两侧的电势跳变项及数值保护项。每路 36 个共振参数控制失谐 $t-1$、损耗 $z$、激励 $y$ 和复加载 $\lambda$。共振分母和分支共用的馈电因子 $Q_b$ 共同决定相位。详见[模态与加载计算](docs/patch/model/h9_source.py#L39-L93)。

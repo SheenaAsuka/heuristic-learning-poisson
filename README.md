@@ -25,7 +25,10 @@ The two error metrics measure different physical quantities. Both programs avoid
 Let $M$ be the binary mask. For paths from the feed with up to four alternating horizontal and vertical segments, the cost is length plus 256 per unit length outside metal, in pixel units. Prefix sums and running minima evaluate both starting orientations. Split the excess over Manhattan distance by quotient and remainder, exactly as in [the path code](docs/patch/model/h9_source.py#L12-L36).
 
 $$
-(G,D)=\operatorname{divmod}(C_{\min}-|x|-|y|,256),\qquad
+A=C_{\min}-|x|-|y|,\quad G=\lfloor A/256\rfloor,\quad D=A-256G,
+$$
+
+$$
 w_b=M\exp(-\beta_b G-\eta_b D).
 $$
 
@@ -55,7 +58,7 @@ Q_b=\left(1+25\,\lambda_b\sum_n\ell_{bn}\frac{h_{bn}^2}{E_{bn}}\right)^{-1}
 $$
 
 $$
-\boxed{J^{(b)}_{ij}=Q_b\sum_{n=1}^{50}\ell_{bn}\frac{h_{bn}}{E_{bn}}j_{bn,ij}},\qquad b\in\{0,1\}.
+\boxed{J^{(b)}_{ij}=Q_b\sum_{n=1}^{50}\ell_{bn}\frac{h_{bn}}{E_{bn}}j_{bn,ij}},\qquad b=0,1.
 $$
 
 $E$ includes projected energy, a one-pixel slot jump term and a numerical floor. The 36 resonance parameters per branch control detuning $t-1$, loss $z$, excitation $y$ and complex loading $\lambda$. The resonant denominator and common feed factor $Q_b$ determine phase. See [the exact mode and loading equations](docs/patch/model/h9_source.py#L39-L93).
