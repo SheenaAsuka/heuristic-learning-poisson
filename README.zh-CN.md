@@ -1,6 +1,6 @@
 # 用 Heuristic Learning 求解二维 Poisson 方程
 
-[English](README.md) · [在线播放 · 01:56](https://sheenaasuka.github.io/heuristic-learning-poisson/) · [下载视频](https://github.com/SheenaAsuka/heuristic-learning-poisson/releases/tag/v1.0.0) · [Stage 1](src/p403.py) · [Stage 2](src/explicit49.py) · [实验数据](results/results.csv)
+[English](README.md) · [在线播放 · 01:56](https://sheenaasuka.github.io/heuristic-learning-poisson/) · [下载视频](https://github.com/SheenaAsuka/heuristic-learning-poisson/releases/tag/v1.0.0) · [Stage 1](src/p403.py) · [Stage 2](src/explicit49.py) · [实验数据](results/results.csv) · [5 GHz 贴片天线 · 交互研究页](https://sheenaasuka.github.io/heuristic-learning-poisson/patch/)
 
 **物理方程已经确定，程序还需要学习什么？** 本项目用 Heuristic Learning（启发式学习）探索两种静电场正向求解方法。给定介质分布和一个点源，两版程序都直接输出电势及电场，推理时均无迭代。
 

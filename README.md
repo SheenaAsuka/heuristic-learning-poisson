@@ -1,6 +1,6 @@
 # Heuristic Learning for the 2D Poisson Equation
 
-[中文说明](README.zh-CN.md) · [Watch online · 01:56](https://sheenaasuka.github.io/heuristic-learning-poisson/) · [Download video](https://github.com/SheenaAsuka/heuristic-learning-poisson/releases/tag/v1.0.0) · [Stage 1](src/p403.py) · [Stage 2](src/explicit49.py) · [Measurements](results/results.csv)
+[中文说明](README.zh-CN.md) · [Watch online · 01:56](https://sheenaasuka.github.io/heuristic-learning-poisson/) · [Download video](https://github.com/SheenaAsuka/heuristic-learning-poisson/releases/tag/v1.0.0) · [Stage 1](src/p403.py) · [Stage 2](src/explicit49.py) · [Measurements](results/results.csv) · [5 GHz patch antennas · interactive study](https://sheenaasuka.github.io/heuristic-learning-poisson/patch/)
 
 **What should a small program learn when the governing equation is already known?** This study uses Heuristic Learning to build two programs that predict electrostatic potential and electric field from a dielectric map and a point source. Both operate on the same fixed grid and perform zero iterative refinement steps.
 

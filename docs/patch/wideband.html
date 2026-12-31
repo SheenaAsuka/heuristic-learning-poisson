@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>早期宽带实验 · Heuristic Learning</title>
+<meta name="description" content="对照 Carbon 474 与边缘行波 495 在 1–9 GHz 的功率方向图。">
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap bar">
+<a class="brand" href="./" aria-label="Heuristic Learning 贴片天线首页"><svg viewBox="-24 -24 48 48" width="37" height="37" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse rx="21" ry="9" transform="rotate(45)"/><ellipse rx="21" ry="9" transform="rotate(-45)"/><circle r="3" fill="currentColor"/></svg>Heuristic Learning</a>
+<nav><a href="./#lab">方向图</a><a href="./#method">计算方法</a><a href="./#params">参数</a><a href="./#source">源码</a><a href="./#results">盲测</a></nav>
+<div class="out"><a href="../">Poisson</a><a href="https://github.com/SheenaAsuka/heuristic-learning-poisson/tree/main/docs/patch">GitHub ↗</a></div>
+</div></header>
+<main class="wrap"><section class="hero"><div><div class="kicker">ARCHIVE　/　1–9 GHz</div><h1>早期宽带方向图实验</h1>
+<p>对照早期 32 块贴片的 FDTD、Carbon 474 和边缘行波 495。两种模型分别有 474 和 495 个实参数。这组样本、模型与频率范围均独立于 H9 单频盲测，误差不能直接横向比较。</p></div>
+<a href="./" class="btn">返回 H9 单频实验 →</a></section><section class="sheet" id="patch-far-field" style="--viz-series-1:#2456a6;--viz-series-2:#079882;--viz-series-3:#f5ae31">
+<style>
+#patch-far-field .ps-top{display:flex;align-items:center;gap:14px;padding-right:80px;margin-bottom:14px}
+#patch-far-field .ps-mask{width:72px;height:72px;background:var(--muted);image-rendering:pixelated;flex-shrink:0}
+#patch-far-field .ps-plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+#patch-far-field .ps-cell{text-align:center;min-width:0}
+#patch-far-field .ps-3d{display:block;width:100%;aspect-ratio:1}
+#patch-far-field .ps-key{display:flex;gap:6px;align-items:center;justify-content:center}
+#patch-far-field .ps-key i{width:9px;height:9px;border-radius:50%}
+#patch-far-field .ps-rail{background:linear-gradient(90deg,var(--viz-series-1),var(--viz-series-2),var(--viz-series-3));height:7px;flex:1;max-width:260px;border-radius:4px}
+#patch-far-field .ps-cell output{display:block;margin-top:2px}
+@media(max-width:540px){#patch-far-field .ps-plots{grid-template-columns:1fr}#patch-far-field .ps-3d{max-width:260px;margin:auto}}
+</style>
+<div class="ps-top">
+ <canvas width="64" height="64" class="ps-mask" aria-label="顶层金属掩膜，正 y 轴朝上"></canvas>
+ <div><h3>全空间总功率方向图</h3><div class="text-small text-muted">逐频峰值归一化 · 半径按 −20 至 0 dB 映射</div></div>
+</div>
+<div class="viz-controls">
+ <label class="form-label">贴片与样本编号<select class="form-select" id="ps-shape"></select></label>
+ <label class="form-label">频率 <output class="tabular-nums" id="ps-ghz"></output><input type="range" id="ps-f" class="form-range" min="0" max="16" step="1" value="8"></label>
+</div>
+<div class="ps-plots" aria-live="polite">
+ <div class="ps-cell"><h3>FDTD 参考</h3><canvas class="ps-3d" aria-label="离线全波仿真方向图"></canvas><output class="text-small">θ 步长 10° · φ 步长 15°</output></div>
+ <div class="ps-cell"><h3>Carbon · 474</h3><canvas class="ps-3d" aria-label="Carbon 谐振模型方向图"></canvas><output id="ps-a" class="tabular-nums text-small"></output></div>
+ <div class="ps-cell"><h3>边缘行波 · 495</h3><canvas class="ps-3d" aria-label="边缘行波模型方向图"></canvas><output id="ps-b" class="tabular-nums text-small"></output></div>
+</div>
+<div class="ps-key text-small tabular-nums"><span>−20 dB</span><div class="ps-rail"></div><span>0 dB</span></div>
+<div class="viz-controls" style="margin-top:14px">
+ <label class="form-label">视角方位 <output id="ps-az-label" class="tabular-nums"></output><input type="range" id="ps-az" class="form-range" min="0" max="360" step="5" value="40"></label>
+ <label class="form-label">视角仰角 <output id="ps-el-label" class="tabular-nums"></output><input type="range" id="ps-el" class="form-range" min="-90" max="90" step="5" value="22"></label>
+</div>
+</section>
+<script src="surface.js"></script><script src="wideband.js"></script></main><footer class="wrap"><a href="./">← H9 贴片天线</a><a href="../">Poisson 演示</a></footer></html>
