@@ -1,204 +1,42 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Heuristic Learning · 二维 Poisson 方程</title>
-<meta name="description" content="64 × 64 静电场实验。观看 7 参数与 49 参数两种 Heuristic Learning 求解方法及 10,000 例对照测试。">
+<title>Heuristic Learning in Electromagnetics</title>
+<meta name="description" content="Two studies in computational electromagnetics with compact, physics-guided programs. Explore electrostatic fields and patch antenna radiation.">
 <link rel="icon" href="data:,">
-<style>
-:root{--ink:#112638;--muted:#536a7e;--teal:#007664;--edge:#dce5eb;--brand:#1756bd;--orange:#bc4019}
-*{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:#f6f8fa;font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif}
-main,header>div{width:min(1430px,93%);margin:auto}
-header{border-bottom:1px solid var(--edge);background:white}
-header>div,.links,.row,.brand,.btn,button,.chapter{display:flex;align-items:center}
-header>div,.row{justify-content:space-between}
-header>div{height:72px}
-.brand{font:700 15px/1.2 ui-monospace,Consolas,monospace;letter-spacing:1.1px;gap:12px}
-.logo{width:35px;height:35px;color:var(--teal)}
-a{text-decoration:none;color:var(--teal)}
-a:hover{text-decoration:underline}
-.links{gap:26px;font-size:14px;font-weight:600}
-button,select,input{cursor:pointer}
-button,select{color:inherit;background:none;border:none;font:inherit}
-.btn{gap:9px;color:white;background:var(--teal);padding:10px 16px;border-radius:8px}
-.btn:hover{background:#005b4e;text-decoration:none}
-:focus-visible{outline:3px solid #39abec;outline-offset:3px}
-svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-h1{font-size:clamp(25px,2.5vw,39px);margin:0;font-weight:700;letter-spacing:-.03em}
-.head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:clamp(18px,4vh,44px) 0 21px}
-.meta,footer{font-size:14px;color:var(--muted)}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(274px,23%);gap:24px;align-items:start}
-#player,aside{border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:white}
-#player{box-shadow:0 5px 22px #10263809;position:relative;display:flex;flex-direction:column}
-.screen{position:relative;min-height:0;flex:1 1 auto;background:#fff}
-video{width:100%;aspect-ratio:16/9;display:block;background:white;object-fit:contain;cursor:pointer}
-#player:fullscreen{background:#06111d;border:0;border-radius:0;justify-content:center}
-#player:fullscreen .screen{background:#06111d;display:flex;align-items:center}
-#player:fullscreen video{height:100%;position:absolute;inset:0}
-#big{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);align-items:center;justify-content:center;padding:0;width:clamp(52px,5vw,76px);aspect-ratio:1;border-radius:50%;background:#0b253ded;color:white;border:2px solid #fff;box-shadow:0 4px 18px #0b253d40}
-#big:hover{background:#007664}
-#big svg{width:39%;height:39%}
-#controls{flex-shrink:0;background:#102638;color:#fff;padding:5px 18px 9px;font-variant-numeric:tabular-nums}
-#controls button,#controls a{display:flex;align-items:center;justify-content:center;height:36px;min-width:34px;padding:5px;color:white}
-#controls button:hover,#controls a:hover{color:#75e3cb}
-#controls :focus-visible{outline-offset:0}
-#controls .row{gap:11px}
-input[type=range]{appearance:none;-webkit-appearance:none;background:linear-gradient(to right,#56e3c1 0 var(--p,0%),#526879 var(--p,0%) 100%) center/100% 4px no-repeat;margin:0;height:25px;min-width:0;accent-color:#56e3c1;touch-action:none}
-input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:#fff;width:14px;height:14px;border-radius:50%}
-input[type=range]::-moz-range-thumb{background:white;width:14px;height:14px;border-radius:50%;border:none}
-#timeline{width:100%;display:block}
-#volume{width:clamp(50px,7vw,95px)}
-#time{font:15px/1.1 ui-monospace,Consolas,monospace;white-space:nowrap}
-#speed{margin-left:auto;font-size:15px;font-weight:600;min-height:32px}
-option{color:var(--ink);background:white}
-[hidden]{display:none!important}
-aside{padding:18px 12px 14px}
-h2{padding:0 12px 16px;margin:0;font-size:18px;font-weight:650}
-.chapter{text-align:left;padding:15px 12px;gap:13px;border-radius:8px;border:0;width:100%;font-size:15px;font-weight:550;line-height:1.4}
-.chapter span{font:14px Consolas,monospace;color:var(--muted)}
-.chapter:hover{background:#f1f6f9}
-.chapter[aria-current=true]{background:#e6f6f1;color:var(--teal)}
-.chapter[aria-current=true] span{color:var(--teal)}
-.chapter b{color:var(--brand);font-size:12px;letter-spacing:.06em}
-.chapter b.two{color:var(--orange)}
-aside .ref{display:flex;flex-wrap:wrap;gap:16px;margin:12px;border-top:1px solid var(--edge);padding-top:20px;font-size:14px}
-#problem{padding:14px 24px;margin:0;background:white;color:#962d14}
-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:22px 0 30px}
-@media(max-width:940px){
-.layout{grid-template-columns:1fr;gap:16px}
-.chapters{display:grid;grid-template-columns:1fr 1fr}
-.head{flex-wrap:wrap}.meta{font-size:13px}
-}
-@media(max-width:600px){
-header>div{height:59px}.links{gap:12px;font-size:13px}.btn{padding:8px 10px;gap:5px}.btn svg{width:16px;height:16px}.brand{font-size:11px;gap:6px;letter-spacing:0}.logo{width:22px;height:22px}
-.head{margin:18px 0 14px}h1{font-size:22px}
-#controls{padding:2px 9px 6px}#controls .row{gap:3px}#controls button,#controls a{min-width:27px;padding:3px}
-#controls a{display:none}#speed{font-size:13px;padding:0}#time{font-size:12px}#volume{width:clamp(36px,13vw,70px)}
-.chapters{grid-template-columns:1fr}.chapter{padding:11px 12px}aside{padding-top:12px}h2{font-size:16px;padding-bottom:8px}
-footer{font-size:13px}.wide{display:none}
-}
-</style>
-</head>
-<body>
-<svg aria-hidden="true" width="0" height="0" style="position:absolute;width:0;height:0">
-<defs>
-<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 14 8-14 8Z"/></symbol>
-<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M7 4v16M17 4v16"/></symbol>
-<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q6 7 0 14"/></symbol>
-<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
-<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
-<symbol id="shrink" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6"/></symbol>
-<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
-</defs></svg>
-<header><div>
-<div class="brand"><svg class="logo" viewBox="0 0 36 36"><path d="M2 15q7 0 11-10 4-8 10 2t11 8M2 21q7 0 11-10 4-8 10 2t11 8M2 27q7 0 11-10 4-8 10 2t11 8M2 33q7 0 11-10 4-8 10 2t11 8"/></svg>HEURISTIC LEARNING</div>
-<div class="links"><a href="https://github.com/SheenaAsuka/heuristic-learning-poisson">GitHub</a>
-<a class="btn" href="poisson64.mp4" download="HL-Poisson64.mp4"><svg><use href="#save"/></svg><span>下载<span class="wide">视频</span></span></a></div>
-</div></header>
-<main>
-<div class="head"><h1>二维 Poisson 方程的两种启发式解法</h1><div class="meta">64 × 64　/　1080p　/　中文字幕　/　01:56</div></div>
-<div class="layout">
-<section id="player" aria-label="Heuristic Learning 视频播放器">
-<div class="screen">
-<video id="film" title="Heuristic Learning · 二维 Poisson 方程" controls playsinline preload="metadata" poster="poster.jpg" src="poisson64.mp4"></video>
-<button id="big" aria-label="播放视频" hidden><svg><use href="#play"/></svg></button>
-</div>
-<p id="problem" role="alert" hidden>暂时无法播放。<a href="https://github.com/SheenaAsuka/heuristic-learning-poisson/releases/download/v1.0.0/HL2_Poisson64_Stage1_Stage2_white_1080p.mp4">下载原版 MP4</a></p>
-<div id="controls" hidden>
-<input type="range" id="timeline" aria-label="播放进度" min="0" max="116" step="0.05" value="0">
-<div class="row">
-<button id="toggle" title="播放 (K)" aria-label="播放"><svg><use href="#play"/></svg></button>
-<output id="time">00:00 / 01:56</output>
-<button id="mute" title="静音 (M)" aria-label="静音"><svg><use href="#sound"/></svg></button>
-<input type="range" id="volume" aria-label="音量" min="0" max="1" step="0.01" value="1">
-<select id="speed" aria-label="播放速度" title="倍速">
-<option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
-<a href="poisson64.mp4" download="HL-Poisson64.mp4" aria-label="下载视频" title="下载 MP4"><svg><use href="#save"/></svg></a>
-<button id="full" aria-label="全屏" title="全屏 (F)"><svg><use href="#expand"/></svg></button>
-</div></div>
+<link rel="stylesheet" href="home.css">
+<script defer src="language.js"></script>
+<header><div class="bound top"><a class="brand" href="./"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M1 13Q10 13 14 6T26 6T39 13M1 20Q10 20 14 13T26 13T39 20M1 27Q10 27 14 20T26 20T39 27M1 34Q10 34 14 27T26 27T39 34"/></svg>Heuristic Learning</a><nav><div id="languages"></div><a href="https://github.com/SheenaAsuka/heuristic-learning-poisson">GitHub ↗</a></nav></div></header>
+<main class="bound">
+<section class="intro">
+<h1>Heuristic Learning <em data-zh="在电磁场中的应用">in Electromagnetics</em></h1>
+<p data-zh="从物理规律出发，搜索可执行的数学表达式。两个案例展示了如何用少量参数，从材料或几何形状直接预测电磁场。">How much can a compact program learn from physics? Explore two searches for formulas that predict fields directly from materials and geometry.</p>
 </section>
-<aside aria-label="章节导航"><h2>视频章节</h2>
-<div class="chapters">
-<button class="chapter" data-time="0"><span>00:00</span>问题与输入</button>
-<button class="chapter" data-time="14"><span>00:14</span><div><b>STAGE 1</b><br>7 参数与带状矩阵分解</div></button>
-<button class="chapter" data-time="44"><span>00:44</span><div><b class="two">STAGE 2</b><br>49 参数与固定格林算子</div></button>
-<button class="chapter" data-time="60"><span>01:00</span>参数与核心代码</button>
-<button class="chapter" data-time="78"><span>01:18</span>消融实验</button>
-<button class="chapter" data-time="86"><span>01:26</span>电场误差与速度对比</button>
-<button class="chapter" data-time="102"><span>01:42</span>高反差介质压力测试</button>
-</div>
-<div class="ref"><a href="https://github.com/SheenaAsuka/heuristic-learning-poisson/blob/main/README.zh-CN.md">实验说明</a><a href="https://github.com/SheenaAsuka/heuristic-learning-poisson/releases/download/v1.0.0/Stage1_Stage2_Code.zip">配套源码</a><a href="patch/">5 GHz 贴片天线</a></div>
-</aside>
-</div>
-<footer><span>10,000 个测试样本　·　单线程 CPU</span><a href="https://github.com/SheenaAsuka/heuristic-learning-poisson/releases/download/v1.0.0/HL2_Poisson64_Stage1_Stage2_white_1080p.mp4">下载原版 MP4（40.7 MB）</a></footer>
-</main>
-<script>
-'use strict';
-const el = id => document.getElementById(id);
-const video=el('film'), timeline=el('timeline'), volume=el('volume'), player=el('player');
-const chapters=Array.from(document.querySelectorAll('.chapter'));
-const stamp=t=>[Math.floor(t/60),Math.floor(t%60)].map(x=>String(x).padStart(2,'0')).join(':');
-const duration=()=>Number.isFinite(video.duration)?video.duration:116;
-function icon(id,symbol,label,shortcut){
-  const button=el(id);
-  button.querySelector('use').setAttribute('href','#'+symbol);
-  button.title=label+' ('+shortcut+')';
-  button.setAttribute('aria-label',label);
-}
-function bar(input,n){input.value=n;input.style.setProperty('--p',100*n/Number(input.max)+'%')}
-function progress(){
-  const t=video.currentTime;
-  timeline.max=duration();
-  bar(timeline,t);
-  el('time').textContent=stamp(t)+' / '+stamp(duration());
-  timeline.setAttribute('aria-valuetext',stamp(t));
-  for (const [i,b] of chapters.entries()){
-    b.setAttribute('aria-current',String(t>=Number(b.dataset.time)&&(!chapters[i+1]||t<Number(chapters[i+1].dataset.time))));
-  }
-}
-function sound(){
-  const silent=video.muted||video.volume===0;
-  bar(volume,silent?0:video.volume);
-  volume.setAttribute('aria-valuetext',Math.round(volume.value*100)+'%');
-  icon('mute',silent?'silent':'sound',silent?'取消静音':'静音','M');
-}
-function mute(){if(video.volume===0){video.volume=.6;video.muted=false}else video.muted=!video.muted}
-function state(){
-  const p=video.paused||video.ended;
-  icon('toggle',p?'play':'pause',p?'播放':'暂停','K');
-  el('big').hidden=!p||video.currentTime>0&&!video.ended||!!video.error;
-}
-function start(){video.play().catch(e=>{if(e.name!=='AbortError'){video.controls=true;el('problem').hidden=false;el('big').hidden=true}})}
-function toggle(){if(video.paused)start();else video.pause()}
-function seek(t){video.currentTime=Math.max(0,Math.min(duration(),t));progress();state()}
-async function fullscreen(){
-  if(document.fullscreenElement)await document.exitFullscreen();
-  else if(player.requestFullscreen)await player.requestFullscreen();
-  else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();
-}
-for(const id of ['big','toggle','film'])el(id).addEventListener('click',toggle);
-el('mute').onclick=mute;
-el('full').onclick=fullscreen;
-document.addEventListener('fullscreenchange',()=>icon('full',document.fullscreenElement?'shrink':'expand',document.fullscreenElement?'退出全屏':'全屏','F'));
-timeline.oninput=()=>seek(Number(timeline.value));
-volume.oninput=()=>{const value=Number(volume.value);video.muted=false;video.volume=value;sound()};
-el('speed').onchange=e=>{video.playbackRate=Number(e.target.value)};
-for(const ch of chapters)ch.onclick=()=>{seek(Number(ch.dataset.time));start()};
-for(const event of ['timeupdate','seeked','loadedmetadata','durationchange'])video.addEventListener(event,progress);
-for(const event of ['play','pause','ended','seeked'])video.addEventListener(event,state);
-video.onvolumechange=sound;
-video.onerror=()=>{el('problem').hidden=false;el('big').hidden=true};
-document.addEventListener('keydown',e=>{
-  if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select'))return;
-  if(e.key===' '&&e.target.closest('button,a'))return;
-  const run={' ':toggle,k:toggle,m:mute,f:fullscreen,arrowleft:()=>seek(video.currentTime-5),arrowright:()=>seek(video.currentTime+5)}[e.key.toLowerCase()];
-  if(run){e.preventDefault();run()}
-});
-if(!document.fullscreenEnabled&&!video.webkitEnterFullscreen)el('full').hidden=true;
-if(video.error)video.onerror();
-progress();state();sound();video.controls=false;el('controls').hidden=false;
-</script>
-</body>
+<section class="cases">
+<article>
+<div class="cap"><span data-zh="01　/　静电场">01　/　ELECTROSTATICS</span>64 × 64</div>
+<img src="electro.png" width="1100" height="440" alt="Dielectric map and reference potential contours, case 0257">
+<div class="body">
+<h2 data-zh="二维 Poisson 方程">2D Poisson equation</h2>
+<p data-zh="从介质分布和点源求电势与电场。比较采用带状矩阵分解的 7 参数求解器与使用固定格林算子的 49 参数求解器。">Recover potential and electric field from a dielectric map and point source. Compare a seven-parameter banded solver with a 49-parameter fixed Green operator.</p>
+<dl><div><dt data-zh="独立测试样本">Held-out cases</dt><dd>10,000</dd></div><div><dt data-zh="第一阶段平均相对场误差">Stage 1 mean relative field error</dt><dd>0.00139%</dd></div></dl>
+<div class="actions"><a class="primary" href="poisson.html" data-zh="观看演示　▷　01:56">Watch demo　▷　01:56</a><a data-paper href="https://github.com/SheenaAsuka/heuristic-learning-poisson/blob/main/POISSON.md" data-zh="方法与代码 ↗">Methods &amp; code ↗</a></div>
+</div></article>
+<article>
+<div class="cap"><span data-zh="02　/　天线辐射">02　/　ANTENNA RADIATION</span>5 GHz</div>
+<img src="radiation.png" width="1100" height="440" alt="U-shaped metal patch and normalized power cut, sample 131">
+<div class="body">
+<h2 data-zh="贴片天线辐射方向图">Patch antenna radiation</h2>
+<p data-zh="从对称金属贴片的形状预测双极化复电场。改变观察切面，对照 H9 与 FDTD 在 16 类天线上的方向图。">Predict complex fields in two polarizations from a symmetric patch. Rotate the viewing plane and compare H9 with FDTD across 16 families of antennas.</p>
+<dl><div><dt data-zh="独立测试贴片">Held-out patches</dt><dd>64</dd></div><div><dt data-zh="平均归一化功率 RMSE">Mean normalized power RMSE</dt><dd>0.11215</dd></div></dl>
+<div class="actions"><a class="primary" href="patch/" data-zh="交互实验　→">Explore patterns　→</a><a href="patch/#source" data-zh="查看源码 ↗">View source ↗</a></div>
+</div></article>
+</section>
+<section class="method"><h2 data-zh="启发式学习如何工作？">How does Heuristic Learning work?</h2>
+<div><h3 data-zh="01　构造表达式">01　Propose formulas</h3><p data-zh="用物理知识限制搜索空间，例如静电问题中的格林算子、天线问题中的电流路径和对称性。">Constrain the search with Green operators for electrostatics or current paths and symmetry for antennas.</p></div>
+<div><h3 data-zh="02　离线选参">02　Fit offline</h3><p data-zh="用数值参考场评估候选程序。比较精度、参数量和计算代价，再冻结公式与系数。">Score candidates against numerical reference fields. Consider accuracy, parameter count and cost before fixing the formulas.</p></div>
+<div><h3 data-zh="03　独立检验">03　Test on held-out cases</h3><p data-zh="直接运行冻结的程序，无需迭代修正。两个案例的物理量和误差定义不同，数值不能直接比较。">Run each program without iterative refinement. The two studies measure different quantities, so their errors are not directly comparable.</p></div>
+</section>
+</main><footer class="bound">Heuristic Learning　 /　 <span data-zh="计算电磁学">Computational Electromagnetics</span></footer>
 </html>
