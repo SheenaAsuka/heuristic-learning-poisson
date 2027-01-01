@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 GHz 贴片天线 · Heuristic Learning</title>
+<meta name="description" content="对照 64 块贴片的 FDTD 与 H9 预测，查看复场、切面、对称电流、1,000 个参数与 NumPy 源码。">
+<script defer src="../language.js"></script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap bar">
+<a class="brand" href="./" aria-label="Heuristic Learning 贴片天线首页"><svg viewBox="-24 -24 48 48" width="37" height="37" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse rx="21" ry="9" transform="rotate(45)"/><ellipse rx="21" ry="9" transform="rotate(-45)"/><circle r="3" fill="currentColor"/></svg>Heuristic Learning</a>
+<nav><a href="./#lab">方向图</a><a href="./#method">计算方法</a><a href="./#params">参数</a><a href="./#source">源码</a><a href="./#results">盲测</a></nav>
+<div class="out"><a href="../poisson.html">Poisson</a><a href="https://github.com/SheenaAsuka/heuristic-learning-poisson/tree/main/docs/patch">GitHub ↗</a></div>
+</div></header>
+<main class="wrap"><section class="hero">
+<div><div class="kicker"><i></i> H9　 /　 5 GHz　 /　 ANTENNA PATTERNS</div>
+<h1>从贴片形状到辐射方向图</h1>
+<p>用 1,000 个实参数预测双极化复电场。选择一块贴片，对照 H9 与 FDTD 的结果。</p></div>
+<div class="buttons"><a class="btn" href="#source">查看源码</a><a class="btn solid" href="H9-5GHz.zip" download>下载复算包 ↓</a></div>
+</section>
+<section id="lab" class="sheet">
+<div class="toolbar">
+<div class="selection"><label>形状<select id="family" aria-label="形状"></select></label>
+<label>样本<select id="sample" aria-label="样本"></select></label></div>
+<div class="switch" id="views"><button aria-pressed="true">极坐标切面</button><button aria-pressed="false">三维方向图</button><button aria-pressed="false">电流分布</button></div>
+</div>
+<div class="plots" id="plots">
+<figure class="mask"><figcaption>顶层金属 <span>64 × 64 mm</span></figcaption><canvas id="mask" aria-label="贴片俯视图，中心馈点与切面线"></canvas></figure>
+<figure class="polar"><figcaption><b class="ref">FDTD 参考</b><b class="pred">H9 预测</b></figcaption><canvas id="curve" aria-label="方位切面功率比较"></canvas></figure>
+<figure class="pair"><figcaption id="label0"></figcaption><canvas id="surf0" aria-label="参考方向图或第一路电流"></canvas></figure>
+<figure class="pair"><figcaption id="label1"></figcaption><canvas id="surf1" aria-label="预测方向图或第二路电流"></canvas></figure>
+<div class="stats" aria-live="polite"><div class="small" id="case"></div>
+<strong id="rmse">—</strong><div>全空间功率 RMSE</div>
+<dl><dt>等价主瓣角误差</dt><dd id="orbit"></dd><dt>复场相对 L2</dt><dd id="rel"></dd><dt>加权相位误差</dt><dd id="phase"></dd></dl>
+<a href="#results">比较全部 64 块 →</a></div></div>
+<div class="control" id="cut"><label for="phi">切面 φ　<output id="angle"></output></label><input id="phi" type="range" min="0" max="11" value="9"><span>−30 至 0 dB</span></div>
+<div id="rotate" class="control" hidden><label for="az">方位 <output id="azTxt"></output></label><input id="az" type="range" min="0" max="360" value="40"><label for="el">仰角 <output id="elTxt"></output></label><input id="el" type="range" min="-90" max="90" value="22"></div>
+<div class="control" id="current" hidden>链路电流代理量　<span class="scale"></span> 弱 → 强　·　各分支单独归一化，未标定 A/m</div>
+</section>
+<p class="note" id="caption">图中展示离线计算的样本。滑动 φ 改变切面，整球误差保持不变。</p>
+<noscript>请启用 JavaScript 使用交互图。也可以直接下载复算包。</noscript><section class="block" id="method">
+<div class="kicker">01　 /　 METHOD</div><h2>电流如何绕过贴片上的槽口？</h2>
+<p>直线距离相同的两点，通往馈点的金属路径可能完全不同。H9 同时计算跨过缝隙与沿金属绕行的代价，再把满足馈点对称性的电流投影到远场。点击每一步可查看对应的 Python 代码。</p>
+<div class="steps">
+<article><a href="#source" data-code="12,18">01　路径代价 ↘</a><div class="eq">w = M exp(−βG − ηD)</div><p>从板心沿横、竖方向交替走至多四段。每经过 1 mm 非金属区域多计 256。用前缀和与前缀最小值求最低代价，扣除曼哈顿距离，再以 256 为除数拆出跨隙量 G 和绕行量 D。两路分别选用不同的衰减率。</p></article>
+<article><a href="#source" data-code="39,77">02　对称投影 ↘</a><div class="eq">ψ₊(r) = mean<sub>g∈S</sub> ψ(g⁻¹r)</div><p>每路取 5 个方向，每个方向构造 10 个试探电势。S 包含所有保持贴片与馈点不变的网格对称操作。投影前后的能量比 ρ 决定各模态的耦合权重。沿镜轴反射时电流法向分量反号、切向保持，不取复共轭。</p></article>
+<article><a href="#source" data-code="78,93">03　复共振与电流 ↘</a><div class="eq">Lₙ = Q yₙ / (tₙ − 1 + i zₙ)</div><p>振型差分乘相邻两点中较小的 w，得到链路上的电流形状。用电长度、损耗和馈电加载构造复响应 Lₙ。将模态电流按响应与馈电耦合加权求和。电流图显示两路各自的相对强度。</p></article>
+<article><a href="#source" data-code="116,163">04　合成双极化远场 ↘</a><div class="eq">P ∝ |E<sub>θ</sub>|² + |E<sub>φ</sub>|²</div><p>用电流矩和径向行波构造特征，以 348 个复系数合成角向谐波，再做对称投影、方向功率修正和共用复增益校准。总功率除以整球峰值。共用增益会改变复场，但在峰值归一化后抵消。</p></article>
+</div>
+<details open><summary>Astra 与启发式学习如何参与公式搜索？</summary>
+<p>沿用本项目中 Astra 参与的 Heuristic Learning 思路，先提出可执行的路径、相位和共振表达式，再用验证集比较替换一项公式后的效果。早期宽带候选来自 Carbon，后续实验收窄到 5 GHz 并加入馈点对称投影。现有实验记录可追溯候选与得分，无法逐式确认模型作者。</p>
+<p>离线用 FDTD 作参考，以 L-BFGS-B 调参。271 块训练、64 块验证，验证排序共 444 条记录，含同一表达式的微调。排序综合考虑功率 RMSE、等价主瓣角误差、漏检率、复场误差和相位误差。冻结参数后另测 64 块。在线使用固定次求和与矩阵乘法，无矩阵分解、线性方程求解或迭代修正。</p>
+<p>以验证集为例，只看功率会选中第 33 条记录 mix2_1，RMSE 为 0.110155，等价主瓣误差为 22.00°。最终采用的 mix0_1 得到 0.110187 和 19.57°，−3 dB 命中率也从 87.50% 提高至 89.06%。搜索时将两组候选参数按 0.67 和 0.33 混合，随后微调，推理只运行一套模型。</p>
+<p>综合损失 = 功率 RMSE + 0.00027 × 等价角误差 + 0.012 × 漏检率 + 0.015 ×（原始与对齐后的两项复场相对误差之和）+ 0.000062 × 相位误差。角度以度计。预测峰值落入参考方向图的 −3 dB 区域即为命中。</p>
+<a href="model/validation.csv" download>下载 444 条验证评分 ↓</a>　<a href="wideband.html">查看早期 1–9 GHz 交互实验 · Carbon 474 与边缘行波 495 ↗</a></details>
+</section><section class="block" id="params">
+<div class="kicker">02　 /　 PARAMETERS</div><div class="heading"><h2>1,000 个实参数在哪里？</h2><a href="model/parameter_index.csv" download>下载全部参数 CSV ↓</a></div>
+<p>993 个双精度实数存入数组 V，另外 7 个直接写进公式。按原研究口径计入显式配置，复数的实部与虚部分别计数。点选分组查看用途，输入名称或编号可跨组检索。</p>
+<div class="sheet tablebox">
+<div class="tools"><select id="group" aria-label="参数组"></select><input id="find" type="search" placeholder="查找名称或编号，如 beta、975" aria-label="检索全部参数"></div>
+<div id="explain"></div>
+<div class="scroll"><table><thead><tr><th>编号</th><th>参数名</th><th>数值 · float64</th><th>用途</th></tr></thead><tbody id="entries"></tbody></table></div>
+<div class="pages"><span id="amount" aria-live="polite"></span><button id="prev">上一页</button><button id="next">下一页</button></div>
+</div></section>
+<section class="block" id="source"><div class="kicker">03　 /　 NUMPY</div>
+<div class="heading"><h2>可编辑的单文件推理程序</h2><a href="model/h9_source.py" download>下载 h9_source.py ↓</a></div>
+<p>15,286 字节，含全部参数。安装 NumPy 后，在下拉框中选择「调用示例」，将示例与源码放在同一目录运行。参数表供查阅，编辑 CSV 不会改变内嵌权重。</p>
+<div class="sheet editor">
+<div class="tools"><select id="which" aria-label="代码位置"><option value="0">调用示例</option><option value="1">完整源码 · 164 行</option><option value="12">路径代价</option><option value="29">电流与共振</option><option value="94">径向行波</option><option value="116">双极化合成</option></select>
+<button id="literal" hidden>展开权重</button><button id="copy">复制示例</button></div>
+<pre id="code" tabindex="0" aria-label="Python 源码"></pre>
+</div>
+<details><summary>输入筛选、坐标与输出约定</summary><p>使用 64 × 64 mm 有限 PEC 地板、厚 1.524 mm 的 RO4003C（εᵣ = 3.55，tanδ = 0.0027）及顶层 PEC。中心采用 50 Ω 集总竖直电场源，无实体同轴、过孔或地板开口。每个像素 1 mm，输入 m[y,x]，1 表示金属。中心 4 × 4 全为金属，完整图形关于过馈点的水平、竖直、对角轴镜像对称，或绕馈点旋转 90°、180° 后重合。</p>
+<p>数据集限制金属四连通区域最多 6 个，非馈电且面积不超过 16 mm² 的小岛最多 3 个。排除周长面积比超过 0.70 mm⁻¹，或超过 0.55 mm⁻¹ 且经 3 × 3 开运算后损失面积超过 20% 的图形。单文件只检查尺寸、二值、中心金属和对称性，使用前请自行筛除细碎形状。</p>
+<p>输出 Eθ、Eφ、P 均为 19 × 24。θ 从正 z 轴起，0° 至 180°，步长 10°。φ 从正 x 轴起，0° 至 345°，步长 15°。远场取地板中心为原点，时间因子 exp(+jωt)，去除传播项并按开路源电压归一。归一化功率不提供绝对增益、效率或阻抗。</p></details>
+</section>
+<section class="block" id="results"><div class="kicker">04　 /　 HELD-OUT TEST</div>
+<div class="heading"><h2>64 块盲测贴片</h2><a href="model/test.csv" download>下载逐板结果 CSV ↓</a></div>
+<p>16 类形状，每类 4 块。每块板分别对参考与预测总功率做峰值归一化，以 sin θ 加权计算整球 RMSE，再对 64 块板取均值。下图按误差从小到大排列，点击任一柱查看对应贴片。</p>
+<div class="sheet results"><div class="numbers">
+<div><strong>0.11215</strong>平均功率 RMSE</div><div><strong>31 / 64</strong>RMSE 低于 0.1</div><div><strong>21.83°</strong>等价主瓣角误差</div><div><strong>38.43°</strong>加权相位误差</div>
+</div><div id="bars" aria-label="按误差排序的盲测样本"></div>
+<div class="under"><output id="detail"></output><span>虚线为 0.1</span></div></div>
+<p>等价角误差取预测主瓣与参考主瓣各对称等价方向的最小夹角。仅比较数组中第一个峰值时为 50.50°。功率修正将平均 RMSE 从 0.12298 降到 0.11215，仍高于 0.1。未对齐的复场相对 L2 为 0.77823，不能仅凭功率曲线接近就判断相位准确。</p>
+<p>参考来自本项目的 FDTD，基板厚度方向仅一个网格，尚无独立细网格或实测验证。网页使用离线结果，绘图做了量化与插值，统计使用原始精度。复算包提供独立参考场、掩膜、逐项参数、预测代码与验证脚本。</p>
+<div class="buttons"><a class="btn solid" href="H9-5GHz.zip" download>下载复算包 ↓</a><a class="btn" href="model/verify_h9.py">核验脚本 ↗</a><a href="wideband.html">早期宽带实验 ↗</a></div>
+</section>
+<script src="surface.js"></script><script src="lab.js"></script></main><footer class="wrap"><span>Heuristic Learning　 /　 Patch antenna</span><a href="#top">回到顶部 ↑</a></footer>
+<script src="theory.js"></script>
+</html>

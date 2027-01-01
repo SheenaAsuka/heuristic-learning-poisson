@@ -1,42 +1,56 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Heuristic Learning in Electromagnetics</title>
-<meta name="description" content="Two studies in computational electromagnetics with compact, physics-guided programs. Explore electrostatic fields and patch antenna radiation.">
+<meta name="description" content="Two studies in Heuristic Learning. Explore a Poisson solver and patch-antenna predictors through videos, interactive fields, short programs and numerical benchmarks.">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="home.css">
-<script defer src="language.js"></script>
-<header><div class="bound top"><a class="brand" href="./"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M1 13Q10 13 14 6T26 6T39 13M1 20Q10 20 14 13T26 13T39 20M1 27Q10 27 14 20T26 20T39 27M1 34Q10 34 14 27T26 27T39 34"/></svg>Heuristic Learning</a><nav><div id="languages"></div><a href="https://github.com/SheenaAsuka/heuristic-learning-poisson">GitHub ↗</a></nav></div></header>
-<main class="bound">
+<link rel="stylesheet" href="study.css">
+<script defer src="study.js"></script>
+</head>
+<body>
+<header class="site"><div class="wrap mast"><a href="./" class="wordmark"><svg viewBox="0 0 42 40" width="39" height="37" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2 12c10 0 9-9 18-9s10 9 20 9M2 21c10 0 9-9 18-9s10 9 20 9M2 30c10 0 9-9 18-9s10 9 20 9M2 39c10 0 9-9 18-9s10 9 20 9"/></svg> Heuristic Learning</a>
+<nav aria-label="Navigation"><a href="#studies" data-zh="应用案例">Case studies</a><a href="#approach" data-zh="研究方法">Method</a>
+<a href="https://github.com/SheenaAsuka/heuristic-learning-poisson" class="git">GitHub ↗</a>
+<div class="langs"><a href="?lang=en" lang="en" data-lang="en">EN</a><a href="?lang=zh" lang="zh-CN" data-lang="zh">中文</a></div>
+</nav></div></header>
+<main class="wrap">
 <section class="intro">
 <h1>Heuristic Learning <em data-zh="在电磁场中的应用">in Electromagnetics</em></h1>
-<p data-zh="从物理规律出发，搜索可执行的数学表达式。两个案例展示了如何用少量参数，从材料或几何形状直接预测电磁场。">How much can a compact program learn from physics? Explore two searches for formulas that predict fields directly from materials and geometry.</p>
+<p data-zh="从物理规律出发，搜索可运行的短程序。两个案例分别从介质分布和金属形状出发，计算电场与辐射方向图。">Can a short program predict an electromagnetic field? Explore two searches for formulas that turn a dielectric map or a metal shape into a field prediction.</p>
 </section>
-<section class="cases">
-<article>
-<div class="cap"><span data-zh="01　/　静电场">01　/　ELECTROSTATICS</span>64 × 64</div>
-<img src="electro.png" width="1100" height="440" alt="Dielectric map and reference potential contours, case 0257">
-<div class="body">
+<section id="studies" class="cases">
+<article class="study electro">
+<div class="eyebrow"><span data-zh="01　静电场">01　ELECTROSTATICS</span><span>64 × 64</span></div>
 <h2 data-zh="二维 Poisson 方程">2D Poisson equation</h2>
-<p data-zh="从介质分布和点源求电势与电场。比较采用带状矩阵分解的 7 参数求解器与使用固定格林算子的 49 参数求解器。">Recover potential and electric field from a dielectric map and point source. Compare a seven-parameter banded solver with a 49-parameter fixed Green operator.</p>
-<dl><div><dt data-zh="独立测试样本">Held-out cases</dt><dd>10,000</dd></div><div><dt data-zh="第一阶段平均相对场误差">Stage 1 mean relative field error</dt><dd>0.00139%</dd></div></dl>
-<div class="actions"><a class="primary" href="poisson.html" data-zh="观看演示　▷　01:56">Watch demo　▷　01:56</a><a data-paper href="https://github.com/SheenaAsuka/heuristic-learning-poisson/blob/main/POISSON.md" data-zh="方法与代码 ↗">Methods &amp; code ↗</a></div>
-</div></article>
-<article>
-<div class="cap"><span data-zh="02　/　天线辐射">02　/　ANTENNA RADIATION</span>5 GHz</div>
-<img src="radiation.png" width="1100" height="440" alt="U-shaped metal patch and normalized power cut, sample 131">
-<div class="body">
+<a class="figure" href="poisson.html"><img src="electro.png" width="1100" height="440" alt="Dielectric map and potential contours" data-alt="介质分布与电势等值线"><canvas id="stream" aria-hidden="true"></canvas></a>
+<p data-zh="由介电常数和点源求电势及电场。比较带状矩阵分解与固定格林算子。">Map permittivity and a point source to potential and electric field. Compare banded factorization with a fixed Green operator.</p>
+<div class="numbers"><div class="metric"><span data-zh="平均相对电场误差">Mean relative field error</span><b data-zh="10,000 例">10,000 cases</b></div>
+<div><strong>Stage 1</strong><span data-zh="7 个参数">7 parameters</span><b>0.00139%</b></div>
+<div><strong>Stage 2</strong><span data-zh="49 个参数">49 parameters</span><b>1.73728%</b></div></div>
+<div class="links"><a class="action" href="poisson.html" data-zh="▶  演示视频　1:56">▶  Watch　1:56</a><a href="https://github.com/SheenaAsuka/heuristic-learning-poisson/blob/main/POISSON.md" data-paper data-zh="研究说明 ↗">Study ↗</a><a href="https://github.com/SheenaAsuka/heuristic-learning-poisson/tree/main/src" data-zh="源码 ↗">Code ↗</a></div>
+</article>
+<article class="study antenna">
+<div class="eyebrow"><span data-zh="02　天线辐射">02　ANTENNA RADIATION</span><span>5 GHz</span></div>
 <h2 data-zh="贴片天线辐射方向图">Patch antenna radiation</h2>
-<p data-zh="从对称金属贴片的形状预测双极化复电场。改变观察切面，对照 H9 与 FDTD 在 16 类天线上的方向图。">Predict complex fields in two polarizations from a symmetric patch. Rotate the viewing plane and compare H9 with FDTD across 16 families of antennas.</p>
-<dl><div><dt data-zh="独立测试贴片">Held-out patches</dt><dd>64</dd></div><div><dt data-zh="平均归一化功率 RMSE">Mean normalized power RMSE</dt><dd>0.11215</dd></div></dl>
-<div class="actions"><a class="primary" href="patch/" data-zh="交互实验　→">Explore patterns　→</a><a href="patch/#source" data-zh="查看源码 ↗">View source ↗</a></div>
-</div></article>
+<a class="figure" href="patch/#lab"><img src="patch/engine/cover.png" width="1100" height="440" alt="U-shaped patch and predicted radiation pattern" data-alt="U 形贴片与预测的辐射方向图"><canvas id="orb" aria-hidden="true"></canvas></a>
+<p data-zh="由金属轮廓预测双极化复场。比较两路对称电流近似与学习得到的边界算子。">Predict both complex polarizations from the patch geometry. Compare two current branches with a learned boundary operator.</p>
+<div class="numbers"><div class="metric"><span data-zh="平均归一化功率 RMSE">Mean normalized power RMSE</span><b data-zh="128 块">128 patches</b></div>
+<div><strong>Stage 1</strong><span data-zh="1,000 个参数">1,000 parameters</span><b>0.11592</b></div>
+<div><strong>Stage 2</strong><span data-zh="≤ 500 项">≤ 500 entries</span><b>0.02490</b></div></div>
+<div class="links"><a class="action" href="patch/#video" data-zh="▶  演示视频　1:56">▶  Watch　1:56</a><a href="patch/#lab" data-zh="交互研究 →">Explore →</a><a href="patch/#source" data-zh="源码 →">Code →</a></div>
+</article>
 </section>
-<section class="method"><h2 data-zh="启发式学习如何工作？">How does Heuristic Learning work?</h2>
-<div><h3 data-zh="01　构造表达式">01　Propose formulas</h3><p data-zh="用物理知识限制搜索空间，例如静电问题中的格林算子、天线问题中的电流路径和对称性。">Constrain the search with Green operators for electrostatics or current paths and symmetry for antennas.</p></div>
-<div><h3 data-zh="02　离线选参">02　Fit offline</h3><p data-zh="用数值参考场评估候选程序。比较精度、参数量和计算代价，再冻结公式与系数。">Score candidates against numerical reference fields. Consider accuracy, parameter count and cost before fixing the formulas.</p></div>
-<div><h3 data-zh="03　独立检验">03　Test on held-out cases</h3><p data-zh="直接运行冻结的程序，无需迭代修正。两个案例的物理量和误差定义不同，数值不能直接比较。">Run each program without iterative refinement. The two studies measure different quantities, so their errors are not directly comparable.</p></div>
-</section>
-</main><footer class="bound">Heuristic Learning　 /　 <span data-zh="计算电磁学">Computational Electromagnetics</span></footer>
+<p class="note" data-zh="两例使用不同的物理量和误差定义，只在各自案例内比较两个阶段。">Each study measures a different physical quantity. Compare the two stages within each study.</p>
+<section id="approach" class="approach">
+<h2 data-zh="启发式学习如何找到表达式？">How are the formulas discovered?</h2>
+<div class="steps">
+<div><h3 data-zh="01　构造候选公式">01　Propose formulas</h3><p data-zh="用格林算子、馈点对称性、传播路径和边界耦合限制候选空间。">Build candidate programs from Green operators, feed symmetry, propagation paths and boundary coupling.</p></div>
+<div><h3 data-zh="02　离线搜索">02　Search offline</h3><p data-zh="用数值参考解拟合权重。按验证误差、参数量和计算代价选择公式。">Fit weights to numerical references. Use validation errors, parameter counts and compute cost to select the formula.</p></div>
+<div><h3 data-zh="03　独立测试">03　Test on held-out cases</h3><p data-zh="冻结程序，在新样本上复算，并给出逐例结果与失败案例。">Freeze the code and evaluate it on unseen inputs. Inspect individual examples, including failures.</p></div>
+</div></section>
+</main>
+<footer class="wrap foot"><span>Heuristic Learning　/　Computational Electromagnetics</span><a href="https://github.com/SheenaAsuka/heuristic-learning-poisson/releases" data-zh="发布与下载 ↗">Releases ↗</a></footer>
+</body>
 </html>

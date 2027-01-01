@@ -1,0 +1,52 @@
+{
+ "time": "2027-01-01T23:05:17+0800",
+ "hashes": {
+  "h10.py": "0b87343327bcba9aecb78d640fd72b876989ec0d15b590ece623393e2b7395cd",
+  "parameters.json": "bc105a8d651bbc27b108a8747e8bbc607bbd16601e1914e3851c465c1c470b3e",
+  "iterations.json": "164e71e4f81c93fdbb0600dac2e6cbfab52dcafb001d0ab07517ef880730ea90",
+  "links.json": "5fda2817ef9dc393dd8e3cb2fe333ffc6399b72d88450451031b336b851991d1",
+  "unseen_lock.json": "d04ebc8fa6baac852b802a6c4b3a62ce62b3f4b8b0492f0a5595691ea0d7f9f9",
+  "more_lock.json": "0af639aa4e2375be809fb8e5b3d2e8946561e142367ad91af87342b631b54f34",
+  "round1.json": "c6f2560e98f7255736f5de7c735cd6e03efe8366962d027871cc47d7c3812ed3",
+  "round2.json": "ae756082453aae211bfb9dcd9be6bbcd7c96cc72cff1491de3d61639a259680c",
+  "round3.json": "8964caa3de50f6fb9a8e910ef8c99859a62e50b353f13d06f694b02e868587cf",
+  "round4.json": "3df28117183406b62616f6d29205185c1098b8c5681ee531b600b93f2f13d88e"
+ },
+ "selected": {
+  "par": [
+   1,
+   1.0168,
+   0.7749,
+   -0.4456,
+   0.2051,
+   1.0476,
+   0.1287,
+   0.3711,
+   0.0006627
+  ],
+  "initial": 144,
+  "val": [
+   0.02507629474280765,
+   0.1321125216608254,
+   0.10089367212541672,
+   4.035197254059236
+  ],
+  "train": [
+   0.0254380554063994,
+   0.12113991489622203,
+   0.09412708840661127,
+   3.47599277060146
+  ],
+  "cost": 0.030690474157111944
+ },
+ "train_count": 271,
+ "val_count": 64,
+ "dev_export_max_abs_diff": 5.901754764818509e-14,
+ "test_plan": [
+  "H9 editable source",
+  "H10 direct primary",
+  "H10 damping .003, 5 steps comparison"
+ ],
+ "score": "power_rmse+.026*complex_rel+.018*aligned_rel+.00009*phase_deg",
+ "deployment_choice": "0 updates unless validation RMSE and score both improve by at least 0.0001"
+}
